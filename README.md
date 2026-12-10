@@ -1,4 +1,4 @@
-在线地址：https://bnu-engpsy-fall26.github.io/wangyunhan-202311180034-hw3/
+在线地址：[打开最新版角色学伴（Q2）](https://bnu-engpsy-fall26.github.io/wangyunhan-202311180034-hw3/v3-20261210-q2.html)
 
 # 角色学伴：工程心理学学习助手
 
@@ -169,3 +169,8 @@ PDF现为W1–W10共10份：pdfs/course-w01.pdf至course-w08.pdf，以及course-
 顶部及学习区底部提供“体验后填写问卷（约3分钟）”，在新标签打开survey.html，保留原学习标签。包含SUS十题、信任一题与唯一可选开放问题。填写不上传、不调用课程模型、不自动保存；完成后下载匿名JSON交主持人，不能称为已自动提交给作者。缺失保持缺失，SUS十项完整才计分。问卷记录问卷版本、工作发布标识与app.js SHA-256，不冒充原冻结UT3页面原样测试记录。勿上传真人JSON到公开仓库。
 
 本次上传替换index.html、README.md，新增survey.html，三文件均取自本目录并放在仓库根目录。若此前还没同步全文检索更新，再上传当前app.js；pdfs目录仍需保留。实际Pages更新后再核对，不声称本次已部署。
+
+
+### README入口与版本标识
+
+最新版专用入口v3-20261210-q2.html与index.html内容相同，标题含“新版Q2”，学习区标识为“新版 Q2 · 正文逐条跳转 · 体验问卷”。脚本按内容哈希带版本参数，减少旧缓存错配。README首行指向新地址。需上传README.md、index.html及v3-20261210-q2.html三个文件；新入口未上传前会404。app.js未改动，若已与当前版一致无需重复传。
