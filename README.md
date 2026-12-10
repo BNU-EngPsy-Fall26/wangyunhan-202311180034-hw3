@@ -1,4 +1,4 @@
-在线地址：待部署后填写真实GitHub Pages地址（目前未提供，不填示例链接冒充已上线）。
+在线地址:(https://bnu-engpsy-fall26.github.io/wangyunhan-202311180034-hw3/)。
 
 # 角色学伴：工程心理学学习助手
 
