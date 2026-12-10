@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>角色学伴 · 正式评估台</title><style>*{box-sizing:border-box}body{margin:0;background:#f2f5f3;color:#23382e;font:16px/1.65 system-ui,"Microsoft Yahei",sans-serif}header,main{max-width:1150px;margin:auto;padding:20px}h1{margin:10px 0}h2{font-size:1.25rem}.panel,.question{background:#fff;border:1px solid #b9c9be;border-radius:12px;padding:20px;margin:18px 0}.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}button,select,input,textarea{font:inherit}button{min-height:42px;padding:8px 14px;border:1px solid #9aac9e;border-radius:7px;background:#f2f7f3;color:#173c2a;cursor:pointer}button:disabled{opacity:.55;cursor:default}label{display:block;margin:12px 0 6px}textarea,input[type=text],select{max-width:100%;width:100%;padding:9px;border:1px solid #9aac9e;border-radius:6px}pre,.raw-reply{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f6f4;padding:12px;max-height:420px;overflow:auto}.notice,#mode-banner{background:#fff0ce;padding:12px;border-left:4px solid #8c5b00}#eval-summary{font-weight:600;padding:12px;background:#e8f1e9}.state{display:inline-block;padding:3px 10px;background:#e4ece6;border-radius:6px}details{margin:12px 0}summary{cursor:pointer}a{color:#075b91}dialog{max-width:480px;border:1px solid #819789;border-radius:12px}:focus-visible{outline:3px solid #1465bf;outline-offset:3px}#suite-status,#eval-status{white-space:pre-wrap}.error{color:#9a251d}.software{background:#ffefd8;border:3px solid #985900;padding:16px}.software #mode-banner{background:#ffe1af}.metadata{font-size:.9rem;color:#445c4d}@media(max-width:600px){header,main{padding:10px}.panel,.question{padding:12px}.controls button{flex:1}.raw-reply{max-height:55vh}}
+</style></head><body>
+<header><a href="index.html">角色学伴 · 返回教学</a><h1>正式评估台</h1><p id="mode-banner">正式数据区。题库按用户授权由AI起草，开跑前请本人审阅；人工标签和改进决定仍由本人完成。</p></header>
+<main>
+ <section class="panel"><h2>1. 准备与冻结</h2><p>每题使用独立对话，复用正式教学提示词与课程接口。参考答案只供人工判分，不发送模型。开始前冻结课程请求和联网规则；外部正文经本人选源后按题快照、校验哈希再发送；后续角色编辑不影响本批次。</p>
+ <p id="suite-status" role="status"></p><p><a href="evaluation-guide.html#questions">本人填写题库表</a> · <a href="evaluation-guide.html#protocol">评估协议</a> · <a href="evaluation-guide.html#preflight">正式前检查表</a></p>
+ <div class="controls"><button id="load-role">读取本设备已确认角色</button><button id="request-opener-role">读取教学页传来的确认角色</button><span id="eval-role">尚无确认角色。可从教学首页打开评估台，无需为此持久保存角色。</span></div>
+ <label for="eval-version">实验版本</label><select id="eval-version"><option value="v1">v1</option><option value="v2">v2</option></select>
+ <label for="baseline-record">v2基线（先恢复已完成且已同步标签的v1）</label><select id="baseline-record"><option value="">尚无已加载的v1基线</option></select>
+ <label for="eval-intervention">v2已确认干预与补充说明（切换v2自动登记已确认的联网要求）</label><textarea id="eval-intervention" rows="2" placeholder="已确认的联网决定会如实登记；不代填效果或评分。"></textarea>
+ <label><input type="checkbox" id="knowledge-change">仅在课程知识正文/来源/技能另有修订时登记；已确定的联网获取规则单独记录为v2干预</label>
+ <label><input type="checkbox" id="freeze-consent">本人已确认题库、参考标准和协议；愿意冻结本次比较条件</label><button id="freeze-batch">冻结新批次（不调用模型）</button>
+ <details><summary>冻结元数据与待解决项</summary><pre id="snapshot-info">尚未冻结。</pre></details></section>
+ <section class="panel"><h2>2. 运行与人工判分</h2><p class="notice">点击运行将消耗课程额度并产生服务器日志。每题最多一次主动失败补跑；收到有效回答不能为提高分数重跑。停止等待不表示远端未处理或未计费。无自动判分。</p>
+ <div class="controls"><button id="run-all" disabled>依次运行全部未运行题</button><button id="stop-evaluation" disabled>停止当前等待与后续队列</button></div><p id="eval-status" role="status">请先准备题库并冻结批次。</p>
+ <p id="active-batch">尚未冻结运行批次。上方版本选择只用于准备新批次。</p><div id="eval-summary" role="status">尚未运行；未标注完整前不展示最终成绩。</div><div id="eval-questions"></div></section>
+ <section class="panel"><h2>3. 导出、保存与恢复</h2>
+ <p>记录包含题库/参考标准、确认角色卡（无头像图像）、精简配置、知识与实际提示词、原回答及标签历史。只有课程公开项目码，无私钥。请勿在题目或备注中输入真实密钥、姓名、学号等敏感信息。</p>
+ <label><input id="persist-evaluation" type="checkbox">在此浏览器持久保存评估批次（默认关闭，独立IndexedDB）</label><p id="persistence-status">当前仅本页内存；刷新会丢失未导出记录。请及时导出JSON备份。</p>
+ <div class="controls"><button id="export-csv" disabled>导出本批次CSV</button><button id="export-json" disabled>导出完整JSON备份/元数据</button></div><p>v1/v2分别导出eval_v1.csv和eval_v2.csv。尚未完成的CSV在status列明确标记，不能作为最终成绩。CSV字段原样保留；用表格软件打开不可信文本时应按文本导入，完整原文以JSON为准。</p>
+ <label for="restore-file">恢复本人先前导出的JSON（最多10 MiB）</label><input id="restore-file" type="file" accept="application/json,.json"><label><input id="restore-consent" type="checkbox">确认文件来源与预期；校验和只能检查一致性，不证明是真实模型结果</label>
+ <label for="memory-batches">本页保留的批次（刷新不会保留）</label><select id="memory-batches"><option value="">尚无批次</option></select><button id="restore-memory">切换本页批次</button>
+ <label for="saved-batches">本浏览器已保存的批次</label><select id="saved-batches"><option value="">尚未读取</option></select><div class="controls"><button id="refresh-saved">读取保存列表</button><button id="restore-saved">恢复所选批次（不自动请求）</button><button id="delete-saved">清除所选本地批次</button></div>
+ <p>关闭保存不会自动删除既有批次。清除本地批次不删除课程服务器日志，也不删除角色。清除前应导出备份；恢复不会自动重试模型或同步标签。</p></section>
+</main>
+<dialog id="eval-confirm"><form method="dialog"><h2>清除本地评估批次？</h2><p>仅删除所选本地副本，不删除服务器日志。请先导出备份。</p><button value="cancel">取消</button><button value="delete">确认清除</button></form></dialog>
+<script src="eval.js?v=compact1"></script>
+</body></html>
+
+
